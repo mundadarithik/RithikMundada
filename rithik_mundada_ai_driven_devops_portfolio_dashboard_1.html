@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rithik Mundada | AI-Driven DevOps &amp; Cloud Infrastructure</title>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            gh: {
+              bg: '#0d1117',
+              canvas: '#010409',
+              card: '#161b22',
+              cardHover: '#1c2128',
+              border: '#30363d',
+              borderMuted: '#21262d',
+              text: '#e6edf3',
+              muted: '#8b949e',
+              accent: '#2f81f7',
+              cyan: '#39d0d8',
+              emerald: '#3fb950',
+              amber: '#d29922',
+              purple: '#a371f7',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Subtle developer-dashboard polish */
+    body {
+      background-color: #0d1117;
+      color: #e6edf3;
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(57, 208, 216, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 4%, rgba(63, 185, 80, 0.07), transparent 34%);
+    }
+    .grid-bg {
+      background-size: 32px 32px;
+      background-image: linear-gradient(to right, rgba(48, 54, 61, 0.25) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(48, 54, 61, 0.25) 1px, transparent 1px);
+    }
+    .glass-card {
+      background: rgba(22, 27, 34, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid #30363d;
+    }
+    .tab-active {
+      color: #e6edf3;
+      border-bottom: 2px solid #39d0d8;
+      background: rgba(57, 208, 216, 0.07);
+    }
+    .glow-cyan:hover {
+      box-shadow: 0 0 24px -8px rgba(57, 208, 216, 0.45);
+      border-color: rgba(57, 208, 216, 0.55);
+    }
+    .glow-emerald:hover {
+      box-shadow: 0 0 24px -8px rgba(63, 185, 80, 0.45);
+      border-color: rgba(63, 185, 80, 0.55);
+    }
+    .pipeline-node-active {
+      border-color: #39d0d8 !important;
+      background: linear-gradient(135deg, rgba(57, 208, 216, 0.14), rgba(63, 185, 80, 0.08)) !important;
+      box-shadow: 0 0 20px -6px rgba(57, 208, 216, 0.5);
+    }
+    /* Custom scrollbar for code modal & horizontal bars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0d1117; }
+    ::-webkit-scrollbar-thumb { background: #30363d; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #484f58; }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.2); }
+    }
+    .pulse-dot { animation: pulseDot 2s ease-in-out infinite; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top GitHub-Style Utility Bar -->
+  <nav class="sticky top-0 z-40 border-b border-gh-border bg-gh-canvas/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Minimal SVG Logo Mark -->
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-gh-cyan/20 to-gh-emerald/20 border border-gh-cyan/40 flex items-center justify-center shrink-0">
+          <i data-lucide="terminal" class="w-4 h-4 text-gh-cyan"></i>
+        </div>
+        <div class="flex items-center gap-1.5 text-sm font-mono truncate">
+          <span class="text-gh-muted hidden sm:inline">rithikmundada</span>
+          <span class="text-gh-muted hidden sm:inline">/</span>
+          <span class="font-semibold text-gh-text truncate">ai-devops-portfolio</span>
+          <span class="ml-2 px-2 py-0.5 text-[10px] font-medium rounded-full border border-gh-border text-gh-muted hidden md:inline-block">Public</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono bg-gh-emerald/10 text-gh-emerald border border-gh-emerald/30">
+          <span class="w-1.5 h-1.5 rounded-full bg-gh-emerald pulse-dot"></span>
+          AWS Kiro Agent Ready
+        </span>
+        <button id="openReadmeBtn" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-gradient-to-r from-gh-cyan/15 to-gh-emerald/15 hover:from-gh-cyan/25 hover:to-gh-emerald/25 text-gh-text border border-gh-cyan/40 transition-all cursor-pointer">
+          <i data-lucide="file-code-2" class="w-4 h-4 text-gh-cyan"></i>
+          <span>Copy GitHub README.md</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Wrapper -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- 1. Header / Profile Bar -->
+    <header class="glass-card rounded-2xl p-5 sm:p-7 relative overflow-hidden">
+      <div class="absolute inset-0 grid-bg opacity-40 pointer-events-none"></div>
+      <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <!-- Identity -->
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+          <!-- Circular Profile Avatar -->
+          <div class="relative shrink-0">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-gh-cyan/25 via-gh-card to-gh-emerald/25 border-2 border-gh-cyan/50 p-0.5 flex items-center justify-center shadow-lg overflow-hidden">
+              <img
+                src="1762765864146 (1)_2.jpg"
+                alt="Rithik Mundada"
+                class="w-full h-full object-cover rounded-full"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <span class="hidden font-mono text-2xl sm:text-3xl font-bold bg-gradient-to-r from-gh-cyan to-gh-emerald bg-clip-text text-transparent">RM</span>
+            </div>
+            <div class="absolute bottom-1 right-1 flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-gh-card border border-gh-emerald/50 shadow" title="AI Agent Active">
+              <span class="w-2 h-2 rounded-full bg-gh-emerald pulse-dot"></span>
+              <span class="text-[9px] font-mono font-medium text-gh-emerald hidden sm:inline">Active</span>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-gh-text">Rithik Mundada</h1>
+              <span class="text-xs sm:text-sm font-mono text-gh-muted">@rithikmundada</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-gh-cyan/10 text-gh-cyan border border-gh-cyan/30">
+                <i data-lucide="bot" class="w-3.5 h-3.5"></i>
+                AI DevOps Automation Specialist
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-gh-emerald/10 text-gh-emerald border border-gh-emerald/30">
+                <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
+                AWS Certified Solutions Architect – Associate
+              </span>
+            </div>
+
+            <p class="text-sm sm:text-base text-gh-muted font-medium">
+              Infrastructure Analyst <span class="text-gh-border mx-1">|</span> DevOps &amp; Cloud Infrastructure Engineer @ <span class="text-gh-text">Accenture</span>
+            </p>
+
+            <!-- Contact Badges -->
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs sm:text-sm text-gh-muted">
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gh-cyan"></i>
+                Hyderabad, India
+              </span>
+              <a href="mailto:rithikmundada08@gmail.com" class="inline-flex items-center gap-1.5 hover:text-gh-cyan transition-colors">
+                <i data-lucide="mail" class="w-3.5 h-3.5 text-gh-emerald"></i>
+                rithikmundada08@gmail.com
+              </a>
+              <a href="tel:+918977689817" class="inline-flex items-center gap-1.5 hover:text-gh-cyan transition-colors font-mono">
+                <i data-lucide="phone" class="w-3.5 h-3.5 text-gh-muted"></i>
+                +91-8977689817
+              </a>
+              <a href="https://www.linkedin.com/in/rithik-mundada-665692193" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-gh-borderMuted hover:bg-gh-border text-gh-text border border-gh-border transition-colors">
+                <i data-lucide="linkedin" class="w-3.5 h-3.5 text-[#58a6ff]"></i>
+                LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Terminal Status Box -->
+        <div class="w-full lg:w-80 rounded-xl bg-gh-canvas border border-gh-border p-3.5 font-mono text-xs space-y-1.5 shrink-0">
+          <div class="flex items-center justify-between text-gh-muted pb-1.5 border-b border-gh-borderMuted">
+            <span class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]/80"></span>
+            </span>
+            <span>kiro-agent --status</span>
+          </div>
+          <p class="text-gh-muted"><span class="text-gh-emerald">$</span> focus: <span class="text-gh-cyan">"AI-Driven DevOps"</span></p>
+          <p class="text-gh-muted"><span class="text-gh-emerald">$</span> agent: <span class="text-gh-text">"AWS Kiro &amp; Kiro Crew"</span></p>
+          <p class="text-gh-muted"><span class="text-gh-emerald">$</span> clouds: <span class="text-gh-text">["AWS", "Azure"]</span></p>
+          <p class="text-gh-muted"><span class="text-gh-emerald">$</span> velocity: <span class="text-gh-emerald">+40% faster releases</span></p>
+        </div>
+      </div>
+
+      <!-- Quick View Toggle / Filter Tabs -->
+      <div class="relative mt-6 pt-1 border-t border-gh-border flex overflow-x-auto gap-1 no-scrollbar" role="tablist" aria-label="Dashboard sections">
+        <button data-tab="overview" class="tab-btn tab-active inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-t-lg transition-all cursor-pointer">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          Overview &amp; AI Focus
+        </button>
+        <button data-tab="architecture" class="tab-btn text-gh-muted hover:text-gh-text inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-t-lg transition-all cursor-pointer">
+          <i data-lucide="workflow" class="w-4 h-4"></i>
+          AI Agent Architecture
+        </button>
+        <button data-tab="skills" class="tab-btn text-gh-muted hover:text-gh-text inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-t-lg transition-all cursor-pointer">
+          <i data-lucide="cpu" class="w-4 h-4"></i>
+          Skills &amp; Tech Matrix
+        </button>
+        <button data-tab="experience" class="tab-btn text-gh-muted hover:text-gh-text inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-t-lg transition-all cursor-pointer">
+          <i data-lucide="git-commit-horizontal" class="w-4 h-4"></i>
+          Experience &amp; Impact
+        </button>
+        <button data-tab="credentials" class="tab-btn text-gh-muted hover:text-gh-text inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-t-lg transition-all cursor-pointer">
+          <i data-lucide="award" class="w-4 h-4"></i>
+          Credentials &amp; Awards
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. Hero / AI Highlight Banner & KPI Cards (Visible in Overview) -->
+    <section data-section="overview" class="space-y-6 fade-in">
+      <!-- AI Highlight Banner -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-gh-cyan relative overflow-hidden">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-2 max-w-4xl">
+            <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-gh-cyan">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              README.md · AI-Driven Infrastructure Spotlight
+            </div>
+            <p class="text-sm sm:text-base text-gh-text leading-relaxed">
+              Leading <span class="text-gh-cyan font-semibold">AI-driven DevOps automation initiatives</span> using
+              <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-gh-cyan/10 text-gh-cyan border border-gh-cyan/20">AWS Kiro</span> and
+              <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-gh-emerald/10 text-gh-emerald border border-gh-emerald/20">Kiro Crew</span>
+              to generate modular Terraform directly from Jira requirements, orchestrate gated Plan/Apply deployments, execute
+              <span class="text-gh-emerald font-medium">AI-assisted pipeline log analysis</span>, and automate README documentation updates—improving provisioning efficiency, traceability, and release velocity across AWS and Microsoft Azure.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="switchTab('architecture')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-gh-cyan/15 hover:bg-gh-cyan/25 text-gh-cyan border border-gh-cyan/40 transition-colors cursor-pointer">
+              <i data-lucide="play" class="w-4 h-4"></i>
+              Explore AI Agent Flow
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 KPI Metric Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card rounded-xl p-5 transition-all glow-emerald">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-mono text-gh-muted uppercase tracking-wider">Release Velocity</span>
+            <div class="p-2 rounded-lg bg-gh-emerald/10 text-gh-emerald">
+              <i data-lucide="zap" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <div class="text-2xl sm:text-3xl font-bold text-gh-emerald font-mono">~40% Faster</div>
+          <p class="mt-1.5 text-xs text-gh-muted leading-relaxed">
+            Release cycles via Jenkins Groovy, EPF Shared Library &amp; AI orchestration
+          </p>
+        </div>
+
+        <div class="glass-card rounded-xl p-5 transition-all glow-cyan">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-mono text-gh-muted uppercase tracking-wider">AI DevOps Agent</span>
+            <div class="p-2 rounded-lg bg-gh-cyan/10 text-gh-cyan">
+              <i data-lucide="bot" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <div class="text-xl sm:text-2xl font-bold text-gh-cyan font-mono">AWS Kiro &amp; Crew</div>
+          <p class="mt-1.5 text-xs text-gh-muted leading-relaxed">
+            DPaaS DevOps Agent converting Jira requirements into Terraform Plan/Apply
+          </p>
+        </div>
+
+        <div class="glass-card rounded-xl p-5 transition-all glow-cyan">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-mono text-gh-muted uppercase tracking-wider">Cloud Footprint</span>
+            <div class="p-2 rounded-lg bg-gh-accent/10 text-[#58a6ff]">
+              <i data-lucide="cloud" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <div class="text-2xl sm:text-3xl font-bold text-gh-text font-mono">Multi-Cloud</div>
+          <p class="mt-1.5 text-xs text-gh-muted leading-relaxed">
+            AWS (EKS, EC2, S3, VPC, IAM) &amp; Microsoft Azure (ACR, Cognitive Services)
+          </p>
+        </div>
+
+        <div class="glass-card rounded-xl p-5 transition-all glow-emerald">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-mono text-gh-muted uppercase tracking-wider">Recognition</span>
+            <div class="p-2 rounded-lg bg-gh-amber/10 text-gh-amber">
+              <i data-lucide="trophy" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <div class="text-2xl sm:text-3xl font-bold text-gh-amber font-mono">4 Awards</div>
+          <p class="mt-1.5 text-xs text-gh-muted leading-relaxed">
+            Delivery Excellence, ACE Catalyst, ACE Award &amp; Tech Star of the Month
+          </p>
+        </div>
+      </div>
+
+      <!-- Featured AI DevOps Spotlight Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="glass-card rounded-xl p-5 transition-all glow-cyan flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="p-2 rounded-lg bg-gh-cyan/10 text-gh-cyan border border-gh-cyan/20">
+                <i data-lucide="scan-search" class="w-4 h-4"></i>
+              </span>
+              <h3 class="font-semibold text-gh-text text-sm sm:text-base">AI-Assisted Pipeline Log Analysis</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-gh-muted leading-relaxed">
+              Automated root-cause analysis on CI/CD pipeline runs to accelerate troubleshooting, improve delivery traceability, and reduce manual engineering effort during Terraform and Kubernetes deployments.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-gh-borderMuted flex items-center gap-2 text-[11px] font-mono text-gh-cyan">
+            <span>CI/CD Diagnostics</span>
+            <span class="text-gh-border">•</span>
+            <span>Traceability++</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-xl p-5 transition-all glow-emerald flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="p-2 rounded-lg bg-gh-emerald/10 text-gh-emerald border border-gh-emerald/20">
+                <i data-lucide="file-text" class="w-4 h-4"></i>
+              </span>
+              <h3 class="font-semibold text-gh-text text-sm sm:text-base">Automated README &amp; Docs Updates</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-gh-muted leading-relaxed">
+              Keeps infrastructure repositories synchronized with every deployment by automatically generating and updating README documentation, cutting manual drift and keeping teams audit-ready.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-gh-borderMuted flex items-center gap-2 text-[11px] font-mono text-gh-emerald">
+            <span>Docs-as-Code</span>
+            <span class="text-gh-border">•</span>
+            <span>Zero Drift</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-xl p-5 transition-all glow-cyan flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="p-2 rounded-lg bg-gh-purple/10 text-gh-purple border border-gh-purple/20">
+                <i data-lucide="brain-circuit" class="w-4 h-4"></i>
+              </span>
+              <h3 class="font-semibold text-gh-text text-sm sm:text-base">Azure Cognitive Services &amp; Intake</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-gh-muted leading-relaxed">
+              Automated provisioning of Azure Cognitive Services, ACR, and App Services via Terraform alongside Confluence-to-Jira intake forms to streamline project management and notifications.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-gh-borderMuted flex items-center gap-2 text-[11px] font-mono text-gh-purple">
+            <span>Azure AI</span>
+            <span class="text-gh-border">•</span>
+            <span>Jira Automation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pinned Repositories Showcase -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-semibold text-gh-text flex items-center gap-2">
+            <i data-lucide="book-marked" class="w-4 h-4 text-gh-cyan"></i>
+            Pinned Repositories
+          </h2>
+          <span class="text-[11px] font-mono text-gh-muted">4 public showcases</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="glass-card rounded-xl p-4 sm:p-5 glow-cyan transition-all flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-sm font-semibold text-[#58a6ff] flex items-center gap-1.5">
+                  <i data-lucide="book-open" class="w-4 h-4 text-gh-muted"></i>
+                  dpaas-devops-agent
+                </span>
+                <span class="px-2 py-0.5 text-[10px] font-mono rounded-full border border-gh-border text-gh-muted">Public</span>
+              </div>
+              <p class="text-xs text-gh-muted leading-relaxed">
+                Autonomous AI DPaaS DevOps Agent using AWS Kiro, Kiro Crew, and latest LLMs (Claude 3.5 / 3.7 Sonnet, GPT-4o, Amazon Bedrock) to generate Terraform golden modules from Jira requirements.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono text-gh-muted">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#3572A5]"></span>Python</span>
+              <span class="px-1.5 py-0.5 rounded bg-gh-cyan/10 text-gh-cyan border border-gh-cyan/20">aws-kiro</span>
+              <span class="px-1.5 py-0.5 rounded bg-gh-emerald/10 text-gh-emerald border border-gh-emerald/20">terraform</span>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-xl p-4 sm:p-5 glow-cyan transition-all flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-sm font-semibold text-[#58a6ff] flex items-center gap-1.5">
+                  <i data-lucide="book-open" class="w-4 h-4 text-gh-muted"></i>
+                  aws-kiro-crew-orchestrator
+                </span>
+                <span class="px-2 py-0.5 text-[10px] font-mono rounded-full border border-gh-border text-gh-muted">Public</span>
+              </div>
+              <p class="text-xs text-gh-muted leading-relaxed">
+                Multi-agent orchestration framework for Cloud Infrastructure synthesis, custom golden AMI hardening via HashiCorp Packer, and EKS Pod Identity management across environments.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono text-gh-muted">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#3572A5]"></span>Python</span>
+              <span class="px-1.5 py-0.5 rounded bg-gh-cyan/10 text-gh-cyan border border-gh-cyan/20">kiro-crew</span>
+              <span class="px-1.5 py-0.5 rounded bg-gh-purple/10 text-gh-purple border border-gh-purple/20">packer</span>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-xl p-4 sm:p-5 glow-emerald transition-all flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-sm font-semibold text-[#58a6ff] flex items-center gap-1.5">
+                  <i data-lucide="book-open" class="w-4 h-4 text-gh-muted"></i>
+                  terraform-golden-modules
+                </span>
+                <span class="px-2 py-0.5 text-[10px] font-mono rounded-full border border-gh-border text-gh-muted">Public</span>
+              </div>
+              <p class="text-xs text-gh-muted leading-relaxed">
+                Enterprise-grade reusable Terraform modules for Amazon EKS clusters, VPC, IAM, and Azure Cognitive Services / ACR across QA, UAT, Pre-Production, and Production.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono text-gh-muted">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#844FBA]"></span>HCL</span>
+              <span class="px-1.5 py-0.5 rounded bg-gh-emerald/10 text-gh-emerald border border-gh-emerald/20">aws-eks</span>
+              <span class="px-1.5 py-0.5 rounded bg-gh-accent/10 text-[#58a6ff] border border-gh-accent/20">azure</span>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-xl p-4 sm:p-5 glow-emerald transition-all flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-sm font-semibold text-[#58a6ff] flex items-center gap-1.5">
+                  <i data-lucide="book-open" class="w-4 h-4 text-gh-muted"></i>
+                  ai-log-analyzer-action
+                </span>
+                <span class="px-2 py-0.5 text-[10px] font-mono rounded-full border border-gh-border text-gh-muted">Public</span>
+              </div>
+              <p class="text-xs text-gh-muted leading-relaxed">
+                GitHub Action &amp; Jenkins Groovy EPF Shared Library pipeline implementing AI-assisted log analysis, root-cause diagnostics, and automated README documentation updates.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono text-gh-muted">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#4298b8]"></span>Groovy</span>
+              <span class="px-1.5 py-0.5 rounded bg-gh-emerald/10 text-gh-emerald border border-gh-emerald/20">jenkins</span>
+              <span class="px-1.5 py-0.5 rounded bg-gh-amber/10 text-gh-amber border border-gh-amber/20">ai-ops</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Featured AI DevOps Spotlight (Interactive Pipeline Architecture) -->
+    <section data-section="architecture" class="glass-card rounded-2xl p-5 sm:p-6 space-y-5 fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-gh-text flex items-center gap-2">
+            <i data-lucide="workflow" class="w-5 h-5 text-gh-cyan"></i>
+            DPaaS DevOps Agent Architecture
+            <span class="px-2 py-0.5 text-[10px] font-mono rounded-full bg-gh-cyan/10 text-gh-cyan border border-gh-cyan/30">Interactive</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-gh-muted mt-0.5">
+            Click any stage below to inspect how <span class="text-gh-text font-medium">AWS Kiro &amp; Kiro Crew</span> orchestrate infrastructure delivery from Jira ticket to deployed state.
+          </p>
+        </div>
+        <span class="text-[11px] font-mono text-gh-muted bg-gh-canvas px-2.5 py-1 rounded-md border border-gh-border">
+          workflow: dpaas-ai-agent.yml
+        </span>
+      </div>
+
+      <!-- Interactive Pipeline Nodes -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" id="pipelineNodes">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Active Stage Detail Inspector -->
+      <div id="pipelineDetail" class="rounded-xl bg-gh-canvas border border-gh-border p-4 sm:p-5 transition-all">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- 4. Interactive GitHub-Style Activity / Skills Breakdown -->
+    <section data-section="skills" class="space-y-5 fade-in">
+      <!-- GitHub-Style Contribution Activity Visual -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <h2 class="text-base sm:text-lg font-semibold text-gh-text flex items-center gap-2">
+            <i data-lucide="activity" class="w-4 h-4 text-gh-emerald"></i>
+            Automation &amp; Infrastructure Activity Matrix
+          </h2>
+          <div class="flex items-center gap-2 text-[11px] text-gh-muted font-mono">
+            <span>Less</span>
+            <span class="w-3 h-3 rounded-sm bg-[#161b22] border border-gh-border"></span>
+            <span class="w-3 h-3 rounded-sm bg-[#0e4429]"></span>
+            <span class="w-3 h-3 rounded-sm bg-[#006d32]"></span>
+            <span class="w-3 h-3 rounded-sm bg-[#26a641]"></span>
+            <span class="w-3 h-3 rounded-sm bg-[#39d0d8]"></span>
+            <span>More</span>
+          </div>
+        </div>
+        <div class="overflow-x-auto pb-2">
+          <div id="contribGrid" class="inline-grid grid-flow-col grid-rows-7 gap-1 min-w-max"></div>
+        </div>
+        <p class="text-[11px] text-gh-muted font-mono mt-2">
+          Visual representation of continuous delivery across Terraform modules, Jenkins Groovy pipelines, EKS deployments, and AWS Kiro AI agent workflows.
+        </p>
+      </div>
+
+      <!-- Categorized Skill Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- AI DevOps & Scripting -->
+        <div class="glass-card rounded-xl p-5 border-t-2 border-t-gh-cyan glow-cyan transition-all">
+          <div class="flex items-center gap-2 mb-3">
+            <i data-lucide="sparkles" class="w-4 h-4 text-gh-cyan"></i>
+            <h3 class="font-semibold text-sm text-gh-text">AI DevOps, LLMs &amp; Scripting</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-cyan/15 text-gh-cyan border border-gh-cyan/30">AWS Kiro</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-cyan/15 text-gh-cyan border border-gh-cyan/30">Kiro Crew</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-purple/15 text-gh-purple border border-gh-purple/30">Claude 3.5 / 3.7 Sonnet</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-purple/15 text-gh-purple border border-gh-purple/30">GPT-4o / Amazon Bedrock</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-borderMuted text-gh-text border border-gh-border">Python</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-borderMuted text-gh-text border border-gh-border">Shell Scripting</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-borderMuted text-gh-text border border-gh-border">Groovy</span>
+          </div>
+        </div>
+
+        <!-- Cloud Platforms -->
+        <div class="glass-card rounded-xl p-5 border-t-2 border-t-[#58a6ff] glow-cyan transition-all">
+          <div class="flex items-center gap-2 mb-3">
+            <i data-lucide="cloud" class="w-4 h-4 text-[#58a6ff]"></i>
+            <h3 class="font-semibold text-sm text-gh-text">Cloud Platforms</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-borderMuted text-gh-text border border-gh-border">Amazon EKS</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-borderMuted text-gh-text border border-gh-border">EKS Pod Identity</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-borderMuted text-gh-text border border-gh-border">AWS EC2 / S3 / VPC / IAM</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-borderMuted text-gh-text border border-gh-border">Lambda &amp; DynamoDB</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-borderMuted text-gh-text border border-gh-border">Azure VMs / VNets / ACR</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-cyan/10 text-gh-cyan border border-gh-cyan/25">Azure Cognitive Services</span>
+          </div>
+        </div>
+
+        <!-- IaC & Config -->
+        <div class="glass-card rounded-xl p-5 border-t-2 border-t-gh-purple glow-cyan transition-all">
+          <div class="flex items-center gap-2 mb-3">
+            <i data-lucide="layers" class="w-4 h-4 text-gh-purple"></i>
+            <h3 class="font-semibold text-sm text-gh-text">IaC &amp; Configuration</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-purple/15 text-gh-purple border border-gh-purple/30">Terraform (Golden Modules)</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-borderMuted text-gh-text border border-gh-border">Ansible Playbooks</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-borderMuted text-gh-text border border-gh-border">HashiCorp Packer</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-borderMuted text-gh-text border border-gh-border">Golden AMIs</span>
+          </div>
+        </div>
+
+        <!-- CI/CD & Containers -->
+        <div class="glass-card rounded-xl p-5 border-t-2 border-t-gh-emerald glow-emerald transition-all">
+          <div class="flex items-center gap-2 mb-3">
+            <i data-lucide="git-branch" class="w-4 h-4 text-gh-emerald"></i>
+            <h3 class="font-semibold text-sm text-gh-text">CI/CD &amp; Containers</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-emerald/15 text-gh-emerald border border-gh-emerald/30">Jenkins (Groovy &amp; EPF)</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-borderMuted text-gh-text border border-gh-border">GitHub Actions</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-borderMuted text-gh-text border border-gh-border">Git</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-borderMuted text-gh-text border border-gh-border">Docker</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-borderMuted text-gh-text border border-gh-border">Kubernetes</span>
+          </div>
+        </div>
+
+        <!-- Observability & Security -->
+        <div class="glass-card rounded-xl p-5 border-t-2 border-t-gh-amber glow-emerald transition-all md:col-span-2 lg:col-span-2">
+          <div class="flex items-center gap-2 mb-3">
+            <i data-lucide="shield-check" class="w-4 h-4 text-gh-amber"></i>
+            <h3 class="font-semibold text-sm text-gh-text">Observability, Security &amp; Collaboration</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-borderMuted text-gh-text border border-gh-border">Prometheus</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-borderMuted text-gh-text border border-gh-border">Grafana</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-borderMuted text-gh-text border border-gh-border">AWS CloudWatch</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-borderMuted text-gh-text border border-gh-border">Azure Monitor</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-amber/10 text-gh-amber border border-gh-amber/30">Checkmarx (SAST/SCA)</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-amber/10 text-gh-amber border border-gh-amber/30">Wiz</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-borderMuted text-gh-text border border-gh-border">Jira</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-gh-borderMuted text-gh-text border border-gh-border">Confluence</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Work Experience Timeline -->
+    <section data-section="experience" class="glass-card rounded-2xl p-5 sm:p-6 space-y-5 fade-in">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gh-border pb-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-lg sm:text-xl font-bold text-gh-text">Infrastructure Analyst</h2>
+            <span class="px-2 py-0.5 text-xs font-mono rounded-full bg-gh-emerald/15 text-gh-emerald border border-gh-emerald/30">Accenture</span>
+          </div>
+          <p class="text-xs sm:text-sm text-gh-muted font-mono mt-1">Dec 2022 – Present · Hyderabad, India</p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-1.5" id="expFilters">
+          <button data-filter="all" class="exp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-gh-cyan/20 text-gh-cyan border border-gh-cyan/40 transition-all cursor-pointer">All</button>
+          <button data-filter="ai" class="exp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-gh-borderMuted text-gh-muted hover:text-gh-text border border-gh-border transition-all cursor-pointer">AI &amp; Automation</button>
+          <button data-filter="cloud" class="exp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-gh-borderMuted text-gh-muted hover:text-gh-text border border-gh-border transition-all cursor-pointer">Cloud &amp; IaC</button>
+          <button data-filter="sec" class="exp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-gh-borderMuted text-gh-muted hover:text-gh-text border border-gh-border transition-all cursor-pointer">Security &amp; Observability</button>
+        </div>
+      </div>
+
+      <div id="experienceList" class="space-y-3">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- 6. Certifications, Recognition & Education -->
+    <section data-section="credentials" class="grid grid-cols-1 lg:grid-cols-3 gap-4 fade-in">
+      <!-- Certifications -->
+      <div class="glass-card rounded-2xl p-5 space-y-4">
+        <h2 class="text-base font-bold text-gh-text flex items-center gap-2">
+          <i data-lucide="badge-check" class="w-4 h-4 text-gh-emerald"></i>
+          Certifications
+        </h2>
+        <div class="space-y-3">
+          <div class="p-3 rounded-xl bg-gh-canvas border border-gh-border flex items-start gap-3">
+            <div class="p-1.5 rounded-lg bg-gh-amber/10 text-gh-amber shrink-0">
+              <i data-lucide="shield" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-gh-text">AWS Certified Solutions Architect – Associate</p>
+              <p class="text-[11px] font-mono text-gh-muted">Amazon Web Services</p>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-gh-canvas border border-gh-border flex items-start gap-3">
+            <div class="p-1.5 rounded-lg bg-gh-cyan/10 text-gh-cyan shrink-0">
+              <i data-lucide="cloud" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-gh-text">AWS Certified Cloud Practitioner</p>
+              <p class="text-[11px] font-mono text-gh-muted">Amazon Web Services</p>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-gh-canvas border border-gh-border flex items-start gap-3">
+            <div class="p-1.5 rounded-lg bg-gh-purple/10 text-gh-purple shrink-0">
+              <i data-lucide="cpu" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-gh-text">Microsoft PowerApps (PL-100)</p>
+              <p class="text-[11px] font-mono text-gh-muted">Microsoft</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Achievements & Recognition -->
+      <div class="glass-card rounded-2xl p-5 space-y-4">
+        <h2 class="text-base font-bold text-gh-text flex items-center gap-2">
+          <i data-lucide="trophy" class="w-4 h-4 text-gh-amber"></i>
+          Achievements &amp; Recognition
+        </h2>
+        <div class="space-y-3">
+          <div class="p-3 rounded-xl bg-gh-canvas border border-gh-border">
+            <p class="text-sm font-medium text-gh-text">Delivery Excellence Award</p>
+            <p class="text-xs text-gh-muted mt-0.5">Recognized for outstanding delivery performance.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-gh-canvas border border-gh-border">
+            <p class="text-sm font-medium text-gh-text">ACE Catalyst Award</p>
+            <p class="text-xs text-gh-muted mt-0.5">Awarded for successful production go-live of an Azure application.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-gh-canvas border border-gh-border">
+            <p class="text-sm font-medium text-gh-text">ACE Award</p>
+            <p class="text-xs text-gh-muted mt-0.5">Awarded for implementing Confluence intake form to streamline workflows.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-gh-canvas border border-gh-border">
+            <p class="text-sm font-medium text-gh-text">Tech Star of the Month</p>
+            <p class="text-xs text-gh-muted mt-0.5">Recognized for Power Apps implementation.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div class="glass-card rounded-2xl p-5 space-y-4">
+        <h2 class="text-base font-bold text-gh-text flex items-center gap-2">
+          <i data-lucide="graduation-cap" class="w-4 h-4 text-gh-cyan"></i>
+          Education
+        </h2>
+        <div class="space-y-3">
+          <div class="p-3.5 rounded-xl bg-gh-canvas border border-gh-border">
+            <div class="flex items-center justify-between text-xs font-mono text-gh-cyan">
+              <span>2022</span>
+              <span>7.16 / 10</span>
+            </div>
+            <p class="text-sm font-medium text-gh-text mt-1">B.Tech / B.E. Computer Science &amp; Engineering</p>
+            <p class="text-xs text-gh-muted mt-0.5">MLR Institute of Technology, Hyderabad</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-gh-canvas border border-gh-border">
+            <div class="flex items-center justify-between text-xs font-mono text-gh-emerald">
+              <span>2019</span>
+              <span>77%</span>
+            </div>
+            <p class="text-sm font-medium text-gh-text mt-1">12th / Diploma (English)</p>
+            <p class="text-xs text-gh-muted mt-0.5">State / Diploma Board</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-gh-canvas border border-gh-border">
+            <div class="flex items-center justify-between text-xs font-mono text-gh-muted">
+              <span>2016</span>
+              <span>92%</span>
+            </div>
+            <p class="text-sm font-medium text-gh-text mt-1">10th (English)</p>
+            <p class="text-xs text-gh-muted mt-0.5">CBSE</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-gh-border mt-10 py-5 text-center text-xs text-gh-muted font-mono">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>© 2026 Rithik Mundada · AI-Driven DevOps &amp; Cloud Infrastructure</span>
+      <span class="text-gh-cyan">Built for GitHub Dark Dimmed aesthetic</span>
+    </div>
+  </footer>
+
+  <!-- GitHub README.md Export Modal -->
+  <div id="readmeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass-card rounded-2xl w-full max-w-3xl max-h-[85vh] flex flex-col border border-gh-border shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-gh-border flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="file-code-2" class="w-4 h-4 text-gh-cyan"></i>
+          <h3 class="font-mono text-sm font-semibold text-gh-text">rithikmundada / README.md</h3>
+        </div>
+        <button id="closeReadmeBtn" class="p-1.5 rounded-lg text-gh-muted hover:text-gh-text hover:bg-gh-borderMuted transition-colors cursor-pointer" aria-label="Close modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-4 overflow-y-auto flex-1 bg-gh-canvas">
+        <pre id="readmeCode" class="font-mono text-xs text-gh-text whitespace-pre-wrap leading-relaxed"></pre>
+      </div>
+      <div class="px-5 py-3 border-t border-gh-border flex items-center justify-between gap-3 bg-gh-card">
+        <span id="copyStatus" class="text-xs font-mono text-gh-emerald"></span>
+        <div class="flex items-center gap-2">
+          <button id="copyReadmeBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium bg-gh-emerald/20 hover:bg-gh-emerald/30 text-gh-emerald border border-gh-emerald/40 transition-colors cursor-pointer">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            Copy Markdown
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---- Pipeline Architecture Data ----
+    const pipelineStages = [
+      {
+        id: 'jira',
+        step: '01',
+        title: 'Jira Requirement Intake',
+        icon: 'ticket',
+        tag: 'Confluence → Jira',
+        summary: 'Automated intake forms in Confluence create structured Jira tickets with infrastructure requirements, environment targets (QA/UAT/Pre-Prod/Prod), and notifications.',
+        highlights: [
+          'Confluence intake form integration with Jira',
+          'Standardized input schema for AI agent consumption',
+          'Full traceability back to originating requirement'
+        ],
+        snippet: 'ticket: INFRA-402\nenv: uat | prod\nresource: eks-cluster + s3-artifacts\ntrigger: webhook -> kiro-agent'
+      },
+      {
+        id: 'kiro',
+        step: '02',
+        title: 'AWS Kiro / Kiro Crew AI Agent',
+        icon: 'bot',
+        tag: 'Claude 3.5/3.7 • GPT-4o • Bedrock',
+        summary: 'The AI-powered DPaaS DevOps Agent parses Jira requirements, reasons over environment constraints using modern LLMs (Claude 3.5 / 3.7 Sonnet, GPT-4o, Amazon Bedrock), and orchestrates code generation via AWS Kiro and Kiro Crew.',
+        highlights: [
+          'Converts natural-language Jira requirements into IaC specs',
+          'Multi-step agentic orchestration via Kiro Crew',
+          'Enforces tagging, IAM least-privilege & security conventions'
+        ],
+        snippet: 'kiro run dpaas-agent \\\n  --jira INFRA-402 \\\n  --model claude-3.7-sonnet \\\n  --crew terraform-generator,policy-checker'
+      },
+      {
+        id: 'terraform',
+        step: '03',
+        title: 'Terraform Golden Module Gen',
+        icon: 'layers',
+        tag: 'Modular IaC',
+        summary: 'Generates clean, reusable Terraform code aligned with organization golden modules for AWS (EKS, EC2, S3, VPC, IAM) and Azure (VMs, VNets, ACR, Cognitive Services).',
+        highlights: [
+          'Reusable golden modules for multi-environment parity',
+          'EKS Pod Identity & fine-grained IAM permissions',
+          'Automated README documentation updates alongside PRs'
+        ],
+        snippet: 'module "eks_cluster" {\n  source  = "./modules/eks-golden"\n  env     = var.environment\n  pod_identity = true\n}'
+      },
+      {
+        id: 'plan',
+        step: '04',
+        title: 'Automated Plan & Review Gate',
+        icon: 'git-pull-request',
+        tag: 'Jenkins Groovy + EPF',
+        summary: 'Jenkins CI/CD pipelines (Groovy + EPF Shared Library) execute terraform plan, run Checkmarx SAST/SCA checks, and pause at approval gates with AI-assisted log summaries.',
+        highlights: [
+          'Automated plan verification & state locking',
+          'Centralized Checkmarx SAST/SCA security scanning',
+          'AI-assisted pipeline log analysis for fast root-cause insights'
+        ],
+        snippet: 'stage("Plan & Review") {\n  sh "terraform plan -out=tfplan"\n  input message: "Approve DPaaS Plan?"\n}'
+      },
+      {
+        id: 'apply',
+        step: '05',
+        title: 'Apply & State Management',
+        icon: 'rocket',
+        tag: 'Observability Ready',
+        summary: 'Applies validated infrastructure changes with remote state management, updates repository READMEs automatically, and feeds metrics to Prometheus, Grafana, CloudWatch, and Azure Monitor.',
+        highlights: [
+          '~40% faster release cycles end-to-end',
+          'Automated README sync for repository traceability',
+          'Proactive alerting via Prometheus & Grafana on EKS'
+        ],
+        snippet: 'terraform apply -auto-approve tfplan\n# Status: Healthy | Docs: README.md synced'
+      }
+    ];
+
+    // ---- Experience Data ----
+    const experienceItems = [
+      {
+        category: 'ai',
+        badge: 'AI & Automation',
+        color: 'cyan',
+        text: 'Designed and implemented an AI-powered DPaaS DevOps Agent using AWS Kiro and Kiro Crew to generate Terraform from Jira requirements and orchestrate Plan/Apply with review steps, improving provisioning efficiency and traceability.'
+      },
+      {
+        category: 'ai',
+        badge: 'AI & Automation',
+        color: 'cyan',
+        text: 'Implemented AI-assisted pipeline log analysis and automated README updates to improve traceability and reduce manual effort in infrastructure delivery.'
+      },
+      {
+        category: 'ai',
+        badge: 'AI & Automation',
+        color: 'cyan',
+        text: 'Automated task creation and notifications by integrating Confluence intake forms with Jira to streamline project management workflows.'
+      },
+      {
+        category: 'cloud',
+        badge: 'Cloud & IaC',
+        color: 'emerald',
+        text: 'Implemented and maintained Git-based and Jenkins CI/CD pipelines powered by custom Groovy scripts and the EPF Shared Library to standardize Terraform deployments (automated plan/apply, approval gates, state management), reducing release cycles by ~40%.'
+      },
+      {
+        category: 'cloud',
+        badge: 'Cloud & IaC',
+        color: 'emerald',
+        text: 'Provisioned and managed Microsoft Azure and AWS cloud environments across QA, UAT, Pre-Production, and Production using modular Terraform golden modules.'
+      },
+      {
+        category: 'cloud',
+        badge: 'Cloud & IaC',
+        color: 'emerald',
+        text: 'Automated deployment of Azure resources including Virtual Machines, Virtual Networks, App Services, Storage Accounts, Azure Container Registry (ACR), and Cognitive Services.'
+      },
+      {
+        category: 'cloud',
+        badge: 'Cloud & IaC',
+        color: 'emerald',
+        text: 'Provisioned and managed production-grade Amazon EKS clusters using Terraform, orchestrating Kubernetes workloads, node groups, and networking configurations.'
+      },
+      {
+        category: 'cloud',
+        badge: 'Cloud & IaC',
+        color: 'emerald',
+        text: 'Automated creation and hardening of custom golden Amazon Machine Images (AMIs) using HashiCorp Packer and Shell scripting, reducing EC2 deployment boot times.'
+      },
+      {
+        category: 'cloud',
+        badge: 'Cloud & IaC',
+        color: 'emerald',
+        text: 'Managed system configuration automation with Ansible, automating AWS Lambda and DynamoDB updates via playbooks.'
+      },
+      {
+        category: 'sec',
+        badge: 'Security & Observability',
+        color: 'amber',
+        text: 'Implemented Amazon EKS Pod Identity to enforce fine-grained, least-privilege IAM permissions at the pod level, eliminating static AWS credentials.'
+      },
+      {
+        category: 'sec',
+        badge: 'Security & Observability',
+        color: 'amber',
+        text: 'Deployed and configured Prometheus and Grafana on Amazon EKS alongside Azure Monitor and AWS CloudWatch with custom dashboards and alerting rules.'
+      },
+      {
+        category: 'sec',
+        badge: 'Security & Observability',
+        color: 'amber',
+        text: 'Strengthened application security by automating and centralizing Checkmarx SAST and SCA scanning processes and Wiz cloud visibility.'
+      }
+    ];
+
+    // ---- GitHub README Markdown Content ----
+    const readmeMarkdown = `# Hi there, I'm Rithik Mundada 👋
+**AI-Driven DevOps & Cloud Infrastructure Engineer | Infrastructure Analyst @ Accenture**  
+📍 Hyderabad, India | ✉️ rithikmundada08@gmail.com | 📞 +91-8977689817  
+🔗 [LinkedIn](https://www.linkedin.com/in/rithik-mundada-665692193)
+
+[![AWS Solutions Architect](https://img.shields.io/badge/AWS-Solutions_Architect_Associate-232F3E?logo=amazonaws&logoColor=white)](#)
+[![AI DevOps](https://img.shields.io/badge/AI_DevOps-AWS_Kiro_%26_Kiro_Crew-39d0d8)](#)
+[![Terraform](https://img.shields.io/badge/IaC-Terraform_Golden_Modules-7B42BC?logo=terraform&logoColor=white)](#)
+
+---
+
+### 🤖 AI-Driven DevOps Spotlight
+- **DPaaS DevOps Agent (AWS Kiro & Kiro Crew):** Designed an AI-powered agent leveraging **Claude 3.5 / 3.7 Sonnet, GPT-4o, and Amazon Bedrock** to generate modular Terraform directly from Jira requirements and orchestrate gated Plan/Apply workflows.
+- **AI-Assisted Pipeline Log Analysis:** Automated root-cause diagnostics inside CI/CD pipelines to accelerate troubleshooting and reduce manual effort.
+- **Automated README Sync:** Keeps infrastructure repositories automatically synchronized with deployed changes for continuous traceability.
+- **~40% Faster Release Cycles:** Built standardized Jenkins Groovy pipelines with EPF Shared Library, approval gates, and remote state management.
+
+---
+
+### 🛠️ Tech Stack
+- **AI DevOps, LLMs & Scripting:** AWS Kiro, Kiro Crew, Claude 3.5 / 3.7 Sonnet, GPT-4o, Amazon Bedrock, Python, Shell Scripting, Groovy
+- **Cloud:** AWS (EKS, EKS Pod Identity, EC2, S3, VPC, IAM, Lambda, DynamoDB, CloudWatch), Microsoft Azure (VMs, VNets, App Services, ACR, Cognitive Services, Azure Monitor)
+- **IaC & Config:** Terraform (Modular & Golden Modules), Ansible, HashiCorp Packer (Golden AMIs)
+- **CI/CD & Containers:** Jenkins (Groovy, EPF Shared Library), GitHub Actions, Docker, Kubernetes
+- **Observability & Security:** Prometheus, Grafana, Checkmarx (SAST/SCA), Wiz, Jira, Confluence
+
+---
+
+### 🏆 Certifications & Recognition
+- AWS Certified Solutions Architect – Associate
+- AWS Certified Cloud Practitioner
+- Microsoft PowerApps (PL-100)
+- **Awards:** Delivery Excellence Award | ACE Catalyst Award | ACE Award | Tech Star of the Month
+`;
+
+    // ---- Render Functions ----
+    function renderPipeline(activeId = 'kiro') {
+      const nodesEl = document.getElementById('pipelineNodes');
+      const detailEl = document.getElementById('pipelineDetail');
+      if (!nodesEl || !detailEl) return;
+
+      nodesEl.innerHTML = pipelineStages.map(stage => {
+        const isActive = stage.id === activeId;
+        return `
+          <button onclick="renderPipeline('${stage.id}')" class="text-left p-3.5 rounded-xl border transition-all cursor-pointer ${isActive ? 'pipeline-node-active' : 'bg-gh-canvas border-gh-border hover:border-gh-muted'}">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-gh-card text-gh-cyan border border-gh-border">STEP ${stage.step}</span>
+              <i data-lucide="${stage.icon}" class="w-4 h-4 ${isActive ? 'text-gh-cyan' : 'text-gh-muted'}"></i>
+            </div>
+            <div class="text-xs sm:text-sm font-semibold text-gh-text leading-snug">${stage.title}</div>
+            <div class="text-[11px] font-mono text-gh-muted mt-1">${stage.tag}</div>
+          </button>
+        `;
+      }).join('');
+
+      const active = pipelineStages.find(s => s.id === activeId) || pipelineStages[0];
+      detailEl.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+          <div class="lg:col-span-2 space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-xs px-2 py-0.5 rounded bg-gh-cyan/15 text-gh-cyan border border-gh-cyan/30">Stage ${active.step}</span>
+              <h3 class="text-base font-bold text-gh-text">${active.title}</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-gh-muted leading-relaxed">${active.summary}</p>
+            <ul class="space-y-1.5 pt-1">
+              ${active.highlights.map(h => `
+                <li class="flex items-start gap-2 text-xs sm:text-sm text-gh-text">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-gh-emerald shrink-0 mt-0.5"></i>
+                  <span>${h}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+          <div class="rounded-lg bg-gh-bg border border-gh-border p-3 font-mono text-[11px] text-gh-cyan overflow-x-auto">
+            <div class="text-gh-muted text-[10px] mb-1.5 border-b border-gh-borderMuted pb-1">preview.yaml</div>
+            <pre class="whitespace-pre">${active.snippet}</pre>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function renderExperience(filter = 'all') {
+      const listEl = document.getElementById('experienceList');
+      if (!listEl) return;
+      const filtered = filter === 'all' ? experienceItems : experienceItems.filter(i => i.category === filter);
+
+      const badgeColors = {
+        cyan: 'bg-gh-cyan/10 text-gh-cyan border-gh-cyan/30',
+        emerald: 'bg-gh-emerald/10 text-gh-emerald border-gh-emerald/30',
+        amber: 'bg-gh-amber/10 text-gh-amber border-gh-amber/30'
+      };
+
+      listEl.innerHTML = filtered.map(item => `
+        <div class="flex flex-col sm:flex-row sm:items-start gap-3 p-3.5 rounded-xl bg-gh-canvas border border-gh-border hover:border-gh-muted transition-colors">
+          <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-mono border w-fit ${badgeColors[item.color]}">${item.badge}</span>
+          <p class="text-xs sm:text-sm text-gh-text leading-relaxed">${item.text}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderContribGrid() {
+      const grid = document.getElementById('contribGrid');
+      if (!grid) return;
+      const levels = [
+        'bg-[#161b22] border-gh-border',
+        'bg-[#0e4429] border-transparent',
+        'bg-[#006d32] border-transparent',
+        'bg-[#26a641] border-transparent',
+        'bg-[#39d0d8] border-transparent'
+      ];
+      let html = '';
+      // 36 weeks x 7 days deterministic pattern resembling active commits
+      for (let i = 0; i < 36 * 7; i++) {
+        const val = (i * 17 + (i % 5) * 13) % 10;
+        const idx = val < 2 ? 0 : val < 4 ? 1 : val < 6 ? 2 : val < 8 ? 3 : 4;
+        html += `<span class="w-3 h-3 rounded-sm border ${levels[idx]}" title="AI DevOps & IaC activity"></span>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    // ---- Tab Navigation Logic ----
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.classList.toggle('tab-active', active);
+        btn.classList.toggle('text-gh-muted', !active);
+      });
+
+      const sections = document.querySelectorAll('[data-section]');
+      if (tabId === 'overview') {
+        sections.forEach(s => s.classList.remove('hidden'));
+      } else {
+        sections.forEach(s => {
+          s.classList.toggle('hidden', s.dataset.section !== tabId);
+        });
+      }
+    }
+
+    // ---- Event Listeners ----
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('.exp-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.exp-filter-btn').forEach(b => {
+          b.className = 'exp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-gh-borderMuted text-gh-muted hover:text-gh-text border border-gh-border transition-all cursor-pointer';
+        });
+        btn.className = 'exp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-gh-cyan/20 text-gh-cyan border border-gh-cyan/40 transition-all cursor-pointer';
+        renderExperience(btn.dataset.filter);
+      });
+    });
+
+    // README Modal Controls
+    const modal = document.getElementById('readmeModal');
+    const readmeCode = document.getElementById('readmeCode');
+    const copyStatus = document.getElementById('copyStatus');
+    readmeCode.textContent = readmeMarkdown;
+
+    document.getElementById('openReadmeBtn').addEventListener('click', () => {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      copyStatus.textContent = '';
+    });
+
+    document.getElementById('closeReadmeBtn').addEventListener('click', () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    });
+
+    document.getElementById('copyReadmeBtn').addEventListener('click', () => {
+      const textarea = document.createElement('textarea');
+      textarea.value = readmeMarkdown;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        copyStatus.textContent = '✓ Copied to clipboard! Ready to paste into README.md';
+      } catch (err) {
+        copyStatus.textContent = 'Select and copy the text above.';
+      }
+      document.body.removeChild(textarea);
+    });
+
+    // Initialize Dashboard
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPipeline('kiro');
+      renderExperience('all');
+      renderContribGrid();
+      lucide.createIcons();
+
+      // Local Passport Photo Upload Handler (FileReader)
+      const avatarInput = document.getElementById('avatarUploadInput');
+      const avatarImg = document.getElementById('profileAvatarImg');
+      const avatarFallback = document.getElementById('profileAvatarFallback');
+      if (avatarInput && avatarImg) {
+        avatarInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            avatarImg.src = ev.target.result;
+            avatarImg.style.display = 'block';
+            if (avatarFallback) avatarFallback.style.display = 'none';
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
